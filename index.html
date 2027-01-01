@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My postdoc list</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#14213d;--mute:#55617a;--line:#dbe2ee;--blue:#1746a2;--blue-dark:#0f2f70;--tint:#e8effc;--sun:#ffcb3d;--warn:#8f3d00;--warnbg:#ffe9d2;--greybg:#e9edf4;--good:#0b5a3c;--goodbg:#d9f2e5;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+.wrap{width:100%;max-width:1500px;margin:0 auto;padding:0 24px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+small{display:block;font-size:.84rem;color:var(--mute);line-height:1.4}
+a{color:var(--blue)}
+.top{background:var(--blue-dark);color:#fff;padding:34px 0 0}
+.top h1{margin:0;font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.top p{margin:10px 0 0;color:#d5e0f8;max-width:70ch}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.applied{flex:none;background:var(--sun);color:var(--ink);border:2px solid var(--sun);border-radius:10px;font-weight:600;padding:9px 18px;min-height:44px}
+.applied:hover{background:#ffd966}
+.applied[aria-pressed=true]{background:#fff;border-color:#fff}
+.tabs{display:flex;gap:6px;margin-top:26px}
+.tabs button{border:0;background:rgba(255,255,255,.12);color:#fff;font-weight:600;font-size:1.05rem;padding:12px 26px;border-radius:12px 12px 0 0}
+.tabs button:hover{background:rgba(255,255,255,.22)}
+.tabs button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:24px}
+.filters label{font-size:.86rem;font-weight:600;display:grid;gap:4px}
+select,input{background:var(--card);border:1px solid #8c98b0;border-radius:9px;padding:10px 12px;min-width:0;width:100%;min-height:44px}
+.filters select{font-size:.95rem;font-weight:400;text-overflow:ellipsis}
+.filters select.on{border-color:var(--blue);background:var(--tint);font-weight:600}
+.bar{display:flex;align-items:center;gap:12px;margin:24px 0 12px;flex-wrap:wrap}
+.bar h2{margin:0 auto 0 0;font-size:1.35rem;letter-spacing:-.01em}
+.search{width:300px}
+.plain{background:none;border:0;color:var(--blue);text-decoration:underline;padding:10px 4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.moved{background:var(--goodbg);color:var(--good);border-radius:9px;padding:10px 14px;margin:14px 0 0}
+.alert{background:var(--warnbg);color:var(--warn);border-radius:9px;padding:10px 14px;margin:14px 0 0}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:.91rem;table-layout:fixed}
+th,td{text-align:left;vertical-align:top;padding:14px 8px;border-bottom:1px solid var(--line);overflow-wrap:break-word}
+th{font-size:.82rem;color:var(--mute);padding-block:11px;background:#f8faff}
+th:first-child{width:25%;border-radius:14px 0 0;padding-left:18px}
+td.c0{padding-left:18px}
+th:nth-child(2){width:12.5%}
+th:nth-child(3){width:7%}
+th:nth-child(4){width:8%}
+th:nth-child(6),th:nth-child(7){width:7.5%}
+th:nth-child(9){width:10.5%}
+th:last-child{border-radius:0 14px 0 0;width:7.5%}
+tbody tr:last-child td{border-bottom:0}
+.c0 strong{display:block;font-size:1rem;line-height:1.35}
+.none{color:var(--mute)}
+.badge{display:inline-block;border-radius:6px;padding:2px 8px;font-size:.8rem;font-weight:600;background:var(--greybg);color:#3b465e}
+.badge.soon,.badge.Check{background:var(--warnbg);color:var(--warn)}
+.badge.Strong,.badge.Yes{background:var(--goodbg);color:var(--good)}
+.badge.Good,.badge.new{background:var(--tint);color:var(--blue-dark)}
+.c7 strong{display:block;margin-bottom:3px}
+.c8 select{padding:7px 8px;font-size:.9rem}
+.toggle{background:none;border:0;color:var(--blue);padding:6px 0 2px;font-size:.88rem;font-weight:600}
+.toggle:hover{text-decoration:underline}
+.go{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;border-radius:9px;padding:8px 11px;line-height:1.3}
+.go:hover{background:var(--blue-dark)}
+tr.open td{border-bottom:0;background:var(--tint)}
+tr.detail>td{background:var(--tint);padding:2px 18px 20px}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 26px}
+dt{font-size:.82rem;color:var(--mute)}
+dd{margin:0}
+dl .wide{grid-column:1/-1;max-width:95ch}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px;text-align:center}
+footer{margin-top:44px;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}
+footer p{margin:18px 0 26px;max-width:95ch}
+@media (max-width:1180px){
+  .filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table{background:none;border:0}
+  table,tbody,tr,td{display:block}
+  tr.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+  tr.item td{border:0;padding:4px 0}
+  tr.item td:not(.c0):not(.c9){display:grid;grid-template-columns:120px minmax(0,1fr)}
+  tr.item td:not(.c0):not(.c9)::before{content:attr(data-label);color:var(--mute);font-size:.88rem}
+  .c7 strong{display:inline;margin-right:8px}
+  .c8 select{max-width:260px}
+  tr.item td.c9{padding-top:10px}
+  tr.open{background:var(--tint)!important;border-radius:14px 14px 0 0!important;border-bottom:0!important;margin-bottom:0!important}
+  tr.detail{border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;overflow:hidden;margin-bottom:12px}
+  tr.detail>td{padding:4px 16px 18px;border:0}
+  .go{display:block;text-align:center;padding:12px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filters label:first-child{grid-column:1/-1}
+  .bar h2,.search{width:100%}
+  .tabs button{flex:1;padding-inline:8px}
+}
+</style>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="head">
+      <h1>My postdoc list</h1>
+      <button id="applied" type="button" class="applied" aria-pressed="false">Applied</button>
+    </div>
+    <p id="checked">Positions that fit my research background.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Region"></div>
+  </div>
+</header>
+<main class="wrap">
+  <p id="alert" class="alert" role="alert" hidden></p>
+  <p id="moved" class="moved" role="status" hidden></p>
+  <div class="filters" id="filters" role="group" aria-label="Filters"></div>
+  <div class="bar">
+    <h2 id="count" role="status" tabindex="-1">Loading positions…</h2>
+    <button id="reset" type="button" class="plain" hidden>Clear filters</button>
+    <label class="search"><span class="sr">Search</span><input id="q" type="search" placeholder="Search title, university or keyword"></label>
+  </div>
+  <div id="results"></div>
+</main>
+<footer><div class="wrap"><p>Match and "Can I apply?" are Claude's reading of each ad, so check the ad before you apply. "Check" means a requirement needs a closer look: open the details to see which. "Not stated" means the ad did not give that detail. Positions you mark Applied, Interview or Rejected move to the Applied page and stay there after they close. To move one back, set it to To do. Other closed positions are hidden. Your statuses are saved only in this browser: clearing its data removes them, and other devices do not show them.</p></div></footer>
+<script src="positions.js"></script>
+<script>
+// Positions and the last check date come from positions.js.
+// Statuses stay in this browser only: {<id>: {value, applied: date}}.
+const STORE = 'my-postdoc-list-status';
+const REGIONS = {
+  All: null,
+  Europe: ['Denmark', 'Ireland', 'Spain', 'Sweden'],
+  Asia: ['China', 'Hong Kong'],
+  Pakistan: ['Pakistan'] // teaching posts
+};
+const STATUSES = ['To do', 'Applied', 'Interview', 'Rejected', 'Not interested'];
+const DONE = ['Applied', 'Interview', 'Rejected']; // shown on the Applied page only
+const MATCHES = { Strong: 'Strong', Good: 'Good', Reach: 'Reach' };
+const COLUMNS = ['Position', 'University / institute', 'Country', 'Category', 'Duration', 'Match', 'Can I apply?', 'Closing date', 'My status', 'Apply'];
+const EMPTY = { country: '', category: '', match: '', status: '', closing: '', q: '' };
+const state = { region: 'All', ...EMPTY };
+const statuses = new Map();
+const appliedOn = new Map();
+const opened = new Set();
+let positions = [], info = {};
+
+const $ = id => document.getElementById(id);
+const today = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const daysLeft = p => Math.round((Date.parse(p.deadline) - Date.parse(today)) / 864e5);
+const isClosed = p => Boolean(p.closed) || (Boolean(p.deadline) && p.deadline < today);
+const statusOf = p => statuses.get(p.id) || 'To do';
+const formatDate = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.filter(c => c != null));
+  return node;
+}
+const small = text => text ? el('small', { textContent: text }) : null;
+const value = text => text || el('span', { className: 'none', textContent: 'Not stated' });
+const badge = (text, kind = '') => el('span', { className: 'badge ' + kind, textContent: text });
+const isDone = p => DONE.includes(statusOf(p));
+const onApplied = () => state.region === 'Applied';
+const inRegion = () => positions.filter(p => isDone(p) === onApplied() && (!REGIONS[state.region] || REGIONS[state.region].includes(p.country)));
+const visible = p => !isClosed(p) || isDone(p);
+
+const CLOSING = {
+  7: ['Next 7 days', p => p.deadline && !isClosed(p) && daysLeft(p) <= 7],
+  30: ['Next 30 days', p => p.deadline && !isClosed(p) && daysLeft(p) <= 30],
+  open: ['Open until filled / no date', p => !p.deadline && !isClosed(p)],
+  closed: ['Closed', isClosed]
+};
+function matches(p) {
+  if (state.closing ? !CLOSING[state.closing][1](p) : !visible(p)) return false;
+  if (state.country && p.country !== state.country) return false;
+  if (state.category && p.category !== state.category) return false;
+  if (state.match && p.match !== state.match) return false;
+  if (state.status ? statusOf(p) !== state.status : statusOf(p) === 'Not interested') return false;
+  const text = [p.title, p.university, p.city, p.country, p.subject, p.category, p.why].join(' ').toLowerCase();
+  return state.q.toLowerCase().split(/\s+/).every(word => text.includes(word));
+}
+
+function warn(text) { $('alert').textContent = text; $('alert').hidden = !text; }
+function say(text) { $('moved').textContent = text; $('moved').hidden = !text; }
+function readSaved() { return JSON.parse(localStorage.getItem(STORE)) || {}; }
+function saveStatus(p, select) {
+  const before = statusOf(p), dateBefore = appliedOn.get(p.id), next = select.value;
+  const wasDone = isDone(p);
+  const date = !DONE.includes(next) ? undefined : dateBefore || (next === 'Applied' ? today : undefined);
+  const remember = (status, day) => { statuses.set(p.id, status); day ? appliedOn.set(p.id, day) : appliedOn.delete(p.id); };
+  select.disabled = true;
+  say('');
+  try {
+    const saved = readSaved();
+    saved[p.id] = date ? { value: next, applied: date } : { value: next };
+    localStorage.setItem(STORE, JSON.stringify(saved));
+    remember(next, date);
+    warn('');
+    if (isDone(p) !== wasDone) say(isDone(p) ? `Moved to the Applied page: ${p.title}` : `Moved back to the main list: ${p.title}`);
+  } catch {
+    remember(before, dateBefore);
+    warn('Your status was not saved. This browser is blocking saved data for this page.');
+  }
+  render();
+  ($('s-' + p.id) || $('count')).focus({ preventScroll: true });
+}
+function rows(p) {
+  const left = p.deadline ? daysLeft(p) : null;
+  const when = isClosed(p) ? badge('Closed') : left === null ? badge('No date given')
+    : left <= 14 ? badge(left === 0 ? 'Last day' : plural(left, 'day') + ' left', 'soon')
+    : small(plural(left, 'day') + ' left');
+  const toggle = el('button', { type: 'button', className: 'toggle' });
+  const link = /^https:\/\//.test(p.link) ? el('a', { className: 'go', href: p.link, target: '_blank', rel: 'noopener', textContent: 'View ad' }) : null;
+  link?.setAttribute('aria-label', `View the ad: ${p.title}, ${p.university}`);
+  const status = el('select', { id: 's-' + p.id }, ...STATUSES.map(s => new Option(s, s)));
+  status.value = statusOf(p);
+  status.setAttribute('aria-label', 'My status: ' + p.title);
+  status.onchange = () => saveStatus(p, status);
+  const isNew = p.added && p.added === info.checked && p.added !== info.started;
+  const cells = [
+    [isNew ? badge('New', 'new') : null, el('strong', { textContent: p.title }), small(p.why), toggle],
+    [p.university, small(p.city)], [p.country], [p.category],
+    [value(p.duration), small(p.durationNote)],
+    [badge(p.match, MATCHES[p.match])], [badge(p.eligible, p.eligible === 'Yes' ? 'Yes' : 'Check')],
+    [p.deadline ? el('strong', { textContent: formatDate(p.deadline) }) : null, when, small(p.deadlineNote)],
+    [status, appliedOn.has(p.id) ? small('Applied on ' + formatDate(appliedOn.get(p.id))) : null], [link]
+  ];
+  const item = el('tr', { className: 'item' }, ...cells.map((content, c) => {
+    const td = el('td', { className: 'c' + c }, el('div', {}, ...content.filter(x => x != null)));
+    td.dataset.label = COLUMNS[c];
+    return td;
+  }));
+  const facts = [
+    ['Salary', p.salary], ['PhD limit', p.phd], ['Start date', p.start], ['Working hours', p.hours],
+    ['Language', p.language], ['How to apply', p.how],
+    ['Date posted', p.posted && formatDate(p.posted)], ['Last checked', p.checked && formatDate(p.checked)]
+  ];
+  for (const [k, v] of [['Age limit', p.age], ['Mobility rule', p.mobility], ['Visa support', p.visa]]) if (v) facts.push([k, v]);
+  const list = el('dl', {}, ...facts.map(([k, v]) => el('div', {}, el('dt', { textContent: k }), el('dd', {}, value(v)))));
+  for (const [k, v] of [['Can I apply?', p.eligibleWhy], ['Documents', p.docs], ['Good to know', p.note]])
+    if (v) list.append(el('div', { className: 'wide' }, el('dt', { textContent: k }), el('dd', { textContent: v })));
+  const detail = el('tr', { className: 'detail', id: 'detail-' + p.id }, el('td', { colSpan: COLUMNS.length }, list));
+  toggle.setAttribute('aria-controls', detail.id);
+  const show = () => {
+    const open = opened.has(p.id);
+    detail.hidden = !open;
+    item.classList.toggle('open', open);
+    toggle.textContent = open ? 'Hide details' : 'Show details';
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', toggle.textContent + ': ' + p.title);
+  };
+  toggle.onclick = () => { opened.has(p.id) ? opened.delete(p.id) : opened.add(p.id); show(); };
+  show();
+  return [item, detail];
+}
+
+const FILTERS = [
+  ['country', 'Country', 'All countries', () => (REGIONS[state.region] || Object.values(REGIONS).flatMap(c => c || [])).map(c => [c, `${c} (${inRegion().filter(p => p.country === c && visible(p) && statusOf(p) !== 'Not interested').length})`])],
+  ['category', 'Category', 'All categories', () => [...new Set(positions.map(p => p.category))].sort().map(c => [c, c])],
+  ['match', 'Match', 'All matches', () => Object.keys(MATCHES).map(m => [m, m])],
+  ['status', 'My status', 'Any status', () => STATUSES.filter(s => DONE.includes(s) === onApplied()).map(s => [s, s])],
+  ['closing', 'Closing date', 'All open positions', () => ['7', '30', 'open', 'closed'].map(k => [k, CLOSING[k][0]])]
+];
+for (const [key, label] of FILTERS) {
+  const select = el('select', { id: 'f-' + key, onchange: () => { state[key] = select.value; render(); } });
+  $('filters').append(el('label', {}, label, select));
+}
+
+function render() {
+  $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.textContent === state.region)));
+  $('applied').textContent = `Applied (${positions.filter(isDone).length})`;
+  $('applied').setAttribute('aria-pressed', String(onApplied()));
+  for (const [key, , all, options] of FILTERS) {
+    const select = $('f-' + key);
+    select.replaceChildren(new Option(key === 'closing' && onApplied() ? 'Any closing date' : all, ''), ...options().map(([v, text]) => new Option(text, v)));
+    select.value = state[key];
+    select.classList.toggle('on', Boolean(state[key]));
+  }
+  if (info.checked) $('checked').textContent = `Positions that fit my research background, last checked on ${formatDate(info.checked)}.`;
+  const order = Object.keys(MATCHES);
+  const found = inRegion().filter(matches).sort((a, b) =>
+    (a.deadline || '9999').localeCompare(b.deadline || '9999') || order.indexOf(a.match) - order.indexOf(b.match));
+  const place = state.country || (REGIONS[state.region] ? state.region : '');
+  $('count').textContent = plural(found.length, onApplied() ? 'applied position' : 'position') + (place ? ' in ' + place : '');
+  $('reset').hidden = Object.keys(EMPTY).every(k => !state[k]);
+  $('results').replaceChildren(found.length
+    ? el('table', {}, el('thead', {}, el('tr', {}, ...COLUMNS.map(c => el('th', { scope: 'col', textContent: c })))), el('tbody', {}, ...found.flatMap(rows)))
+    : el('p', { className: 'empty', textContent: onApplied() && !positions.some(isDone) ? 'No applied positions yet. Set a position to Applied and it moves here.' : 'Nothing matches these filters. Clear a filter to see more positions.' }));
+}
+function go(region) { Object.assign(state, EMPTY, { region }); $('q').value = ''; say(''); render(); }
+for (const region of Object.keys(REGIONS))
+  $('tabs').append(el('button', { type: 'button', textContent: region, onclick: () => go(region) }));
+$('applied').onclick = () => go('Applied');
+$('q').oninput = () => { state.q = $('q').value.trim(); render(); };
+$('reset').onclick = () => { Object.assign(state, EMPTY); $('q').value = ''; render(); $('f-country').focus(); };
+
+function loadStatuses() {
+  statuses.clear();
+  appliedOn.clear();
+  try {
+    for (const [id, s] of Object.entries(readSaved())) {
+      if (!STATUSES.includes(s?.value)) continue;
+      statuses.set(id, s.value);
+      if (s.applied) appliedOn.set(id, s.applied);
+    }
+  } catch { warn('Your saved statuses could not be read in this browser.'); }
+}
+// Keep a second open tab in step.
+addEventListener('storage', e => { if (e.key === STORE || e.key === null) { loadStatuses(); render(); } });
+if (window.LIST) {
+  ({ positions, info } = window.LIST);
+  loadStatuses();
+  render();
+} else {
+  $('count').textContent = 'Positions could not be loaded';
+  warn('The file positions.js is missing. It must sit next to index.html.');
+}
+</script>
+</body>
+</html>
